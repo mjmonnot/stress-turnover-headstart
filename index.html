@@ -1,71 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eleven intake questions flag Head Start staff at risk six months ahead</title>
-<meta name="description" content="Companion to a randomized longitudinal study of 4,054 Head Start employees: an 11-predictor intake equation predicted elevated six-month stress and low intention to remain on a held-out test partition.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A short intake survey identified, with moderate accuracy, Head Start staff who would report high stress six months later | Matthew J. Monnot</title>
+  <meta name="description" content="In a U.S. study of 4,054 Head Start staff who enrolled between 6 September and 23 December 2022, answers to a short intake survey predicted which staff would report high stress six months later more accurately than the overall rate alone. Research companion to the preprint.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mjmonnot.github.io/stress-turnover-headstart/">
+  <meta property="og:title" content="A short intake survey identified, with moderate accuracy, Head Start staff who would report high stress six months later">
+  <meta property="og:description" content="Among 462 held-out Head Start staff who answered the six-month stress item in 2023, the intake equation's predictions were more accurate than the overall rate alone (log loss 0.532 vs. 0.596, lower is better). Its predictions need checking on a program's own staff before use.">
+  <meta property="og:image" content="https://mjmonnot.github.io/stress-turnover-headstart/assets/figure2-log-loss.png">
+  <meta property="og:site_name" content="Matthew J. Monnot">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/companion.css">
+  <style>#ll-chart text, #cal-chart text, #add-chart text, #co-chart text { font-size: 14px; } #ll-chart text.lbl, #cal-chart text.lbl, #add-chart text.lbl, #co-chart text.lbl { font-size: 14px; }</style>
 </head>
 <body>
 <main>
 
-<nav class="site-nav" aria-label="Site">
-  <ul>
-    <li><a href="./" aria-current="page">Overview</a></li>
-    <li><a href="evidence.html">The evidence</a></li>
-    <li><a href="playbook.html">What to do</a></li>
-    <li><a href="references.html">Key references</a></li>
-  </ul>
-</nav>
+<p class="backlink"><a href="https://mjmonnot.github.io/publications/2026-stress-turnover-headstart.html">&larr; Publication page</a> &nbsp;&middot;&nbsp; <a href="https://mjmonnot.github.io/">mjmonnot.github.io</a></p>
 
 <header class="masthead">
-  <p class="kicker">Helping professions &middot; Research companion</p>
-  <h1>Eleven intake questions predicted, six months ahead, which Head Start staff would report elevated stress or low intention to remain.</h1>
-  <p class="dek">A randomized controlled longitudinal trial of 4,054 Head Start employees (95% women, mean age 43), split into
-  training, development, and test partitions (<em>n</em> = 2,429, 811, and 814). An 11-predictor
-  logistic regression on baseline stress, burnout, anxiety, depressive symptoms, job satisfaction,
-  hope, reappraisal beliefs, and demographics beat the base rate for both elevated stress and low
-  intention to remain.</p>
+  <p class="kicker">Stress and intention to stay in Head Start &middot; Research companion</p>
+  <h1>Among Head Start staff who answered a six-month follow-up, a short intake survey identified, with moderate accuracy, who would report high stress.</h1>
+  <p class="dek">The study uses public data from a U.S. field trial of 4,054 Head Start staff who enrolled in the study between 6 September and 23 December 2022. Staff answered a short survey at intake and again about six months later, in April and May 2023. The study asked how well the intake answers predicted each staff member&rsquo;s later stress and intention to stay. High stress means feeling stressed on more than half the days, or nearly every day, over the previous two weeks. The equation was built and chosen on 80% of the staff and then tested, as planned, on a held-out 20% it had not seen.</p>
   <div class="masthead-actions">
     <a class="btn primary" href="https://mjmonnot.github.io/assets/pdfs/Monnot_2026_Stress_Turnover_HeadStart_SSRN_7637538.pdf">Download the preprint PDF</a>
-    <a class="btn ghost" href="https://doi.org/10.2139/ssrn.7637538">DOI / SSRN</a>
+    <a class="btn ghost" href="https://doi.org/10.2139/ssrn.7637538">DOI &middot; SSRN</a>
   </div>
+  <nav class="audience-nav" aria-label="Jump to the part written for you">
+    <span class="lead">Start where it suits you:</span>
+    <a href="#plain">In plain words</a>
+    <a href="#practice">In practice</a>
+    <a href="#writers">For writers</a>
+    <a href="#evidence">The evidence</a>
+    <a href="#specialists">For specialists</a>
+  </nav>
 </header>
+
+<section id="plain" aria-labelledby="s-find">
+  <p class="section-label" id="s-find">Three findings</p>
+  <ol class="headlines" id="headlines">
+    <li>Intake answers predicted which staff would report high stress six months later more accurately than the overall rate of high stress alone did.</li>
+    <li>The same answers also predicted which staff would rate their intention to stay with their organization at 50 or lower, though the evidence for this was weaker. In the prediction equations, low job satisfaction carried the most weight for intention to stay, and higher stress and younger age carried the most for later stress.</li>
+    <li>For the stress prediction, in tests that used the elastic net, adding a record of a brief online cognitive reappraisal exercise, with the answers given right after it, gave a gain too small to tell apart from zero. A second survey three months in, also tested with the elastic net, gave no clear gain.</li>
+  </ol>
+</section>
 
 <section aria-labelledby="s0">
   <p class="section-label" id="s0">At a glance</p>
   <div class="strip">
-    <div class="stat"><span class="stat-value red">.72</span><span class="stat-label">AUC, elevated stress</span><span class="stat-sub">95% CI [.67, .77] on the test partition</span></div>
-    <div class="stat"><span class="stat-value red">.70</span><span class="stat-label">AUC, low intention to remain</span><span class="stat-sub">95% CI [.63, .77]</span></div>
-    <div class="stat"><span class="stat-value red">0.92</span><span class="stat-label">Calibration slope</span><span class="stat-sub">Elevated stress; 95% CI [0.70, 1.19]</span></div>
-    <div class="stat"><span class="stat-value red">4,054</span><span class="stat-label">Employees in a randomized trial</span><span class="stat-sub">Training, development, and test partitions of 2,429, 811, and 814</span></div>
+    <div class="stat"><span class="stat-value red">4,054</span><span class="stat-label">Head Start staff at intake</span><span class="stat-sub">Enrolled in the study 6 September to 23 December 2022 at U.S. sites, including Puerto Rico and the U.S. Virgin Islands; six-month survey April to May 2023</span></div>
+    <div class="stat"><span class="stat-value red">0.532 and 0.596</span><span class="stat-label">Log loss for high stress: intake equation and overall rate alone</span><span class="stat-sub">Lower is better; difference &minus;0.064, 95% CI [&minus;0.099, &minus;0.029]; 462 held-out staff</span></div>
+    <div class="stat"><span class="stat-value red">.72</span><span class="stat-label">Ranking accuracy for high stress (AUROC)</span><span class="stat-sub">Area under the ROC curve, on a 0 to 1 scale; 95% CI [.67, .77]; 462 held-out staff</span></div>
+    <div class="stat"><span class="stat-value red">27.9%</span><span class="stat-label">Held-out staff with high stress at six months</span><span class="stat-sub">129 of the 462 held-out staff who answered the stress item in April to May 2023; 31.9% of 1,411 in the training group</span></div>
   </div>
 </section>
 
-<section aria-labelledby="s1">
-  <p class="section-label" id="s1">How well does it rank people</p>
+<section id="practice" aria-labelledby="s-prac">
+  <p class="section-label" id="s-prac">What this means in practice</p>
+  <div class="brief">
+    <p class="q">The decision</p>
+    <p class="decision">Head Start programs want to know early which staff are likely to struggle, while there is still time to offer support. The paper asks how much a short intake survey can tell them.</p>
+    <p class="answer"><strong>Treat the intake equation as an early signal of later stress, after checking it on your own staff.</strong> It predicted high stress six months later more accurately than the overall rate alone, with moderate accuracy (AUROC .72). Its predicted risks ran too high on average in the held-out group, where high stress was less common (27.9%) than in the training group (31.9%). A program would need to reset the equation&rsquo;s starting rate to its own staff and check its accuracy locally. It would also need a rule for when to act on a flag.</p>
+  </div>
+  <div class="cards">
+    <div class="card do">
+      <h3>What was found</h3>
+      <ul>
+        <li>For the 462 held-out staff with a six-month stress answer, the intake equation beat the overall rate on both accuracy scores the paper declared.</li>
+        <li>For the 430 held-out staff with an answer on intention to stay, it beat the overall rate on log loss. The second score&rsquo;s interval included zero, so this evidence is weaker.</li>
+        <li>For stress, the exercise record and the three-month survey gave no clear further gain. The paper notes that neither test was built to show that these measures hold no information.</li>
+      </ul>
+    </div>
+    <div class="card ask">
+      <h3>What to watch, as named in the paper</h3>
+      <ul>
+        <li>The starting rate. The equation&rsquo;s intercept should be set to the program&rsquo;s own share of staff with high stress before use.</li>
+        <li>Who answers. The predictions describe staff who complete a six-month survey; 42% of the 4,054 staff gave no six-month stress answer.</li>
+        <li>Groups of staff. Accuracy was not estimated within groups, so a program should check calibration within its own groups.</li>
+      </ul>
+    </div>
+    <div class="card test">
+      <h3>What would sharpen the answer</h3>
+      <ul>
+        <li>Checking the equation in another workforce and in later program years.</li>
+        <li>Linking survey answers to administrative turnover records, so the outcome becomes actually leaving the job.</li>
+        <li>A study in which a program states what a missed case and a false alarm cost it, so a threshold for action can be judged.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fineprint">The first card follows the paper&rsquo;s Results section. The other two cards follow its Discussion section, including its limits and future directions. To discuss a measurement plan: <a href="mailto:matt@vocentive.com">matt@vocentive.com</a>.</p>
+</section>
+
+<section id="writers" aria-labelledby="s-writ">
+  <p class="section-label" id="s-writ">For writers and editors</p>
+  <p class="oneline" id="oneline">In a U.S. study, a short intake survey identified, with moderate accuracy, which Head Start staff would report high stress six months later.</p>
+  <p class="fineprint" style="margin-top:8px"><button type="button" class="copy-btn" id="copy-oneline">Copy this sentence</button></p>
+  <dl class="facts">
+    <dt>Paper</dt><dd>&ldquo;Stress and Turnover in Helping Professions: A Randomized Controlled Longitudinal Study of Head Start Employees,&rdquo; by Matthew J. Monnot (Vocentive).</dd>
+    <dt>Kind of study</dt><dd>A prediction study using the public data of a completed field trial. In that trial, staff were randomly assigned to a brief online cognitive reappraisal exercise or to an active reflection control. This study did not test whether the exercise worked; it asked how well intake answers predicted later stress and intention to stay.</dd>
+    <dt>Status</dt><dd>Preprint posted on SSRN (2026). Not peer reviewed.</dd>
+    <dt>Data</dt><dd>Public, de-identified data and materials of Wang and colleagues (2025), on the Open Science Framework at osf.io/9awj3. No new data were collected. The study was not preregistered; the paper states that its analysis plan was recorded in a version-controlled repository before any held-out score was computed.</dd>
+    <dt>Who was studied</dt><dd>4,054 Head Start staff with an intake record, 2022 to 2023. In the training group, average age was 42.92 years and 94.8% of those reporting gender were women.</dd>
+    <dt>AI use</dt><dd>The paper states: &ldquo;Large language models were used under the author&rsquo;s direction to check analysis code and audit the manuscript against reporting standards, and the author reviewed all output and is responsible for the content.&rdquo; The paper also states that the research received no external funding and that the author declares no conflicts of interest.</dd>
+  </dl>
+  <div class="say-grid">
+    <div class="say yes">
+      <h3>The study supports</h3>
+      <ul>
+        <li>&ldquo;A short intake survey predicted which Head Start staff would report high stress six months later more accurately than the overall rate alone.&rdquo;<span>Log loss 0.532 against 0.596, a difference of &minus;0.064, 95% CI [&minus;0.099, &minus;0.029], for 462 held-out staff who answered in April to May 2023.</span></li>
+        <li>&ldquo;In the prediction equation, higher intake stress and younger age carried the most weight for later high stress.&rdquo;<span>Odds ratio 1.33 for high stress per SD higher intake stress (0.92 points on a 1 to 4 scale), and 0.78 per SD older age (11.76 years), each comparing staff 1 SD apart on that answer, with the other answers held fixed. These weights describe a prediction equation and do not test cause.</span></li>
+        <li>&ldquo;In the prediction equation, low job satisfaction carried the most weight for who would rate their intention to stay at 50 or lower.&rdquo;<span>Odds ratio 0.53 for low intention to stay per SD higher job satisfaction (1.46 points on a 1 to 7 scale), comparing staff 1 SD apart on that answer, with the other answers held fixed.</span></li>
+      </ul>
+    </div>
+    <div class="say no">
+      <h3>It does not support</h3>
+      <ul>
+        <li>&ldquo;The equation is ready to use in any program.&rdquo;<span>It was checked only inside this one workforce and program year. Its starting rate needs resetting to a program&rsquo;s own staff, and its accuracy needs checking locally.</span></li>
+        <li>&ldquo;The stress exercise does not work.&rdquo;<span>This study tested prediction. The source trial reported less frequent stress among staff assigned to the exercise than in the reflection control (<em>d</em> = &minus;0.13, 95% CI [&minus;0.21, &minus;0.05]).</span></li>
+        <li>&ldquo;The exercise record and the second survey hold no information.&rdquo;<span>Neither comparison was designed as an equivalence test, the paper states.</span></li>
+        <li>&ldquo;It predicts who will quit.&rdquo;<span>The outcome was a stated intention to stay over the next 12 months. No turnover records were used.</span></li>
+        <li>&ldquo;It is accurate for every group of staff.&rdquo;<span>Accuracy was not estimated within groups of staff.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="cite-box">
+    <p id="cite-text">Monnot, M. J. (2026). <em>Stress and turnover in helping professions: A randomized controlled longitudinal study of Head Start employees</em> [Preprint]. SSRN. https://doi.org/10.2139/ssrn.7637538</p>
+    <button type="button" class="copy-btn" id="copy-cite">Copy citation</button>
+  </div>
+  <p class="fineprint">Questions, or a quote: Matthew J. Monnot, <a href="mailto:matt@vocentive.com">matt@vocentive.com</a>.</p>
+</section>
+
+<section id="evidence" aria-labelledby="s1">
+  <p class="section-label" id="s1">1 &middot; Intake answers predicted high stress more accurately than the overall rate; for intention to stay, the evidence was weaker</p>
+  <p class="section-intro">On the held-out staff, the paper compared the intake equation with a baseline that gives every staff member the same predicted risk: the overall rate in the training group. Log loss and the Brier score both measure how close predicted risks came to what happened, and lower is better on both. Pick an outcome.</p>
+  <div class="calc">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Choose an outcome" id="ll-seg">
+        <button type="button" data-k="stress" aria-pressed="true">High stress at six months</button>
+        <button type="button" data-k="stay" aria-pressed="false">Low intention to stay</button>
+      </div>
+      <figure class="chart">
+        <svg id="ll-chart" viewBox="0 0 560 200" role="img" aria-labelledby="ll-title ll-desc">
+          <title id="ll-title">Held-out log loss for the intake equation and the overall-rate baseline</title>
+          <desc id="ll-desc">Dots with 95% interval lines show held-out log loss from Table 3 of the preprint for the selected outcome.</desc>
+        </svg>
+        <figcaption>Values from Table 3 and pages 30 to 31 of the preprint. High stress: 462 held-out staff; low intention to stay: 430. Lines are 95% bootstrap intervals; lower log loss is better.</figcaption>
+      </figure>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="stat">
+        <span class="stat-value red" id="ll-value">&nbsp;</span>
+        <span class="stat-label" id="ll-label">&nbsp;</span>
+        <span class="stat-sub" id="ll-sub">&nbsp;</span>
+      </div>
+      <p class="reading" id="ll-reading">&nbsp;</p>
+      <div class="kicker-bar" id="ll-bar">
+        <p class="kicker-main" id="ll-main">&nbsp;</p>
+        <p class="kicker-sub" id="ll-barsub">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+  <p>Low intention to stay means a rating of 50 or lower, on a 0 to 100 scale, for how likely staff were to continue working in their current organization over the next 12 months. It was rare: 62 of the 430 held-out staff who answered (14.4%). The equation was a logistic regression on 11 intake predictors: stress, burnout, anxiety, depressive symptoms, job satisfaction, hope, reappraisal beliefs, reappraisal intentions, age, education and gender. In training, the paper compared nine model classes, and under its pre-declared descriptive tie rule every class other than the overall rate tied the short logistic equation. One exception came from a class added later for sensitivity: an explainable boosting machine scored a lower log loss by 0.009 on the stress label. On the development group the short logistic equation was retained under the declared rule. The paper reads the held-out results as moderate accuracy.</p>
   <figure class="paper-figure">
-    <img src="assets/fig4-roc-pr.png" width="1166" height="1166" alt="Four-panel figure for the final 11-predictor model on the test partition. Panel a: ROC curve for elevated six-month stress, AUROC .72. Panel b: ROC curve for low six-month intention to remain, AUROC .70. Panel c: precision-recall for stress, AUPRC .52, above a base-rate line near .28. Panel d: precision-recall for intention to remain, AUPRC .26, above a base-rate line near .14. Grey bands are pointwise bootstrap 95% intervals.">
-    <figcaption><strong>Figure 4.</strong> Test-partition ROC (a, b) and precision&ndash;recall (c, d) curves. Stress: <em>n</em> = 462, 129 events; intention to remain: <em>n</em> = 430, 62 events. The further a ROC curve bows above the diagonal, the better the equation ranks staff who later struggled above those who did not.</figcaption>
+    <img src="assets/figure1-participant-flow.png" alt="Figure 1 of the preprint: a flow chart from a baseline record of 4,054 staff, through a seeded random split, to three groups, with labeled counts for each six-month outcome in each group, and with midpoint event counts shown for the test group only." width="1166" height="870" loading="lazy">
+    <figcaption><strong>Figure 1. How to read it.</strong> The top box is everyone with an intake record. The box below it is the random split, balanced on assigned exercise and on intake stress. The lower left box is the training group, used to fit the equation. The lower-center box is the development group, used to choose among four pre-declared candidates. The lower right box is the held-out group used to test the chosen equation. Within each box, &ldquo;labeled&rdquo; counts staff with an answer on that six-month outcome. &ldquo;Events&rdquo; counts staff who met the outcome cut. Midpoint event counts are shown for the test group only, where they enter Hypothesis 4.</figcaption>
+  </figure>
+  <figure class="paper-figure">
+    <img src="assets/figure4-roc-pr.png" alt="Figure 4 of the preprint: four panels. Top, ROC curves for high stress (AUROC .72) and low intention to stay (AUROC .70) above a dashed diagonal. Bottom, precision-recall curves (AUPRC .52 and .26) above dashed base-rate lines." width="1166" height="1166" loading="lazy">
+    <figcaption><strong>Figure 4. How to read it.</strong> Top panels: each curve traces the share of staff with the outcome who were flagged (vertical axis) against the share of staff without it who were flagged (horizontal axis), as the flagging cutoff moves. The dashed diagonal marks chance, and the grey band is the 95% interval. Bottom panels: precision is the share of flagged staff who had the outcome. The dashed line is the held-out base rate (.28 for stress, .14 for intention to stay), so a curve above the line means a higher share of flagged staff had the outcome than in the held-out group as a whole.</figcaption>
   </figure>
 </section>
 
+<section aria-labelledby="s2">
+  <p class="section-label" id="s2">2 &middot; How close the predicted risks came, on average and in spread</p>
+  <p class="section-intro">Calibration asks whether predicted risks match observed rates. The intercept checks the average level: 0 is ideal, and a negative value means predictions ran too high. The slope checks the spread: 1 is ideal, and a value below 1 means predictions were too extreme. Pick a measure.</p>
+  <div class="calc">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Choose a calibration measure" id="cal-seg">
+        <button type="button" data-k="int" aria-pressed="true">Average level (intercept)</button>
+        <button type="button" data-k="slope" aria-pressed="false">Spread (slope)</button>
+      </div>
+      <figure class="chart">
+        <svg id="cal-chart" viewBox="0 0 560 180" role="img" aria-labelledby="cal-title cal-desc">
+          <title id="cal-title">Calibration intercepts or slopes for the intake equation, by outcome</title>
+          <desc id="cal-desc">Dots with 95% interval lines show the calibration intercept or slope from pages 30 to 31 of the preprint for each outcome.</desc>
+        </svg>
+        <figcaption>Values from pages 30 to 31 and Figure 3 of the preprint, held-out staff (462 for stress, 430 for intention to stay). Lines are 95% bootstrap intervals; the dashed line is the ideal value.</figcaption>
+      </figure>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="stat">
+        <span class="stat-value red" id="cal-value">&nbsp;</span>
+        <span class="stat-label" id="cal-label">&nbsp;</span>
+        <span class="stat-sub" id="cal-sub">&nbsp;</span>
+      </div>
+      <p class="reading" id="cal-reading">&nbsp;</p>
+      <div class="kicker-bar" id="cal-bar">
+        <p class="kicker-main" id="cal-main">&nbsp;</p>
+        <p class="kicker-sub" id="cal-barsub">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+  <figure class="paper-figure">
+    <img src="assets/figure3-calibration.png" alt="Figure 3 of the preprint: two dot-and-interval panels for six models. Left, calibration intercepts with a dashed line at 0; right, calibration slopes with a dashed line at 1." width="1166" height="681" loading="lazy">
+    <figcaption><strong>Figure 3. How to read it.</strong> Each row is one model on the held-out staff; the top two rows are the intake equation for high stress and for low intention to stay. Left panel: a square left of the dashed line at 0 means predicted risks ran too high on average. Right panel: a square left of the dashed line at 1 means predicted risks were too spread out. The lower four rows are the comparisons in section 3.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="s3">
+  <p class="section-label" id="s3">3 &middot; What the exercise record and a second survey added</p>
+  <p class="section-intro">The paper then asked whether later information improved the stress prediction. Hypotheses 3 and 4 compared elastic-net models with and without the added measures. One test added the assigned exercise and five scores given right after it to the baseline elastic net. A second test added seven items from a survey about three months in. Both tests covered high stress only. They do not show whether adding those measures to the retained unpenalized logistic model would have behaved differently. Pick a test; the baseline elastic net&rsquo;s gain over the overall rate is shown for scale.</p>
+  <div class="calc">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Choose a comparison" id="add-seg">
+        <button type="button" data-k="h3" aria-pressed="true">Exercise record</button>
+        <button type="button" data-k="h4" aria-pressed="false">Three-month survey</button>
+        <button type="button" data-k="h1" aria-pressed="false">Baseline elastic net, for scale</button>
+      </div>
+      <figure class="chart">
+        <svg id="add-chart" viewBox="0 0 560 230" role="img" aria-labelledby="add-title add-desc">
+          <title id="add-title">Paired held-out log-loss changes for each comparison</title>
+          <desc id="add-desc">Dots with 95% interval lines show paired log-loss differences from pages 30 to 32 of the preprint. Negative values favor the fuller model.</desc>
+        </svg>
+        <figcaption>Values from pages 30 to 32 of the preprint. Differences are the focal model minus its comparator, so negative values favor the focal model; the paper&rsquo;s Figure 2 plots the same values with the sign reversed. Filled dots have intervals that exclude zero.</figcaption>
+      </figure>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="stat">
+        <span class="stat-value red" id="add-value">&nbsp;</span>
+        <span class="stat-label" id="add-label">&nbsp;</span>
+        <span class="stat-sub" id="add-sub">&nbsp;</span>
+      </div>
+      <p class="reading" id="add-reading">&nbsp;</p>
+      <div class="kicker-bar" id="add-bar">
+        <p class="kicker-main" id="add-main">&nbsp;</p>
+        <p class="kicker-sub" id="add-barsub">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+  <p>In the elastic-net tests, the improvement of the baseline elastic net over the overall rate was 0.062 log loss (95% CI [0.030, 0.094]). The further improvement from adding the exercise record was 0.002 (95% CI [&minus;0.002, 0.006]). The difference between those two improvements was 0.060 (95% CI [0.027, 0.092]). These tests do not show whether adding the session measures to the retained unpenalized logistic model would have behaved differently. The paper notes that neither the exercise test nor the three-month test was designed as an equivalence test, so these results do not show that the added measures hold no information. For a program weighing a second survey, the paper concludes that it would need a justification other than predictive accuracy.</p>
+  <figure class="paper-figure">
+    <img src="assets/figure2-log-loss.png" alt="Figure 2 of the preprint: dot-and-interval plot of paired improvements in log loss for Hypotheses 1 to 4 and the ordered expectation, with a dashed line at zero and the verdict for each row." width="1166" height="717" loading="lazy">
+    <figcaption><strong>Figure 2. How to read it.</strong> Each row is one planned comparison. Dots to the right of the dashed zero line mean the focal model scored a lower log loss than its comparator; here, right is better. The top two rows are the intake equation against the overall rate. The middle two rows are the added exercise record and the added three-month survey, whose intervals cross zero. The bottom row of the preprint figure is the baseline elastic net&rsquo;s improvement over the overall rate minus the further improvement from the session measures (0.062 minus 0.002, a difference of 0.060).</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="s4">
+  <p class="section-label" id="s4">4 &middot; Which intake answers carried the most weight</p>
+  <p class="section-intro">The intake equation gives each answer a weight, on a scale where 1 SD of each answer counts the same. A positive weight raises the predicted risk and a negative weight lowers it. Gender is left out of this ranking because it is entered on its raw scale. Pick an outcome.</p>
+  <div class="calc">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Choose an equation" id="co-seg">
+        <button type="button" data-k="stress" aria-pressed="true">High stress at six months</button>
+        <button type="button" data-k="stay" aria-pressed="false">Low intention to stay</button>
+      </div>
+      <figure class="chart">
+        <svg id="co-chart" viewBox="0 0 560 440" role="img" aria-labelledby="co-title co-desc">
+          <title id="co-title">Standardized weights in the intake equation for the selected outcome</title>
+          <desc id="co-desc">Dots show the standardized coefficients in Table S12 of the preprint supplement for the ten numeric intake predictors.</desc>
+        </svg>
+        <figcaption>Values from Table S12 of the supplement (page 44, PDF page 107), fitted on the training group (1,411 staff for stress, 1,315 for intention to stay). Weights are log-odds per SD of each answer; no intervals are reported for them. The dots are hollow point estimates and do not mark an interval test.</figcaption>
+      </figure>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="stat">
+        <span class="stat-value red" id="co-value">&nbsp;</span>
+        <span class="stat-label" id="co-label">&nbsp;</span>
+        <span class="stat-sub" id="co-sub">&nbsp;</span>
+      </div>
+      <p class="reading" id="co-reading">&nbsp;</p>
+      <div class="kicker-bar" id="co-bar">
+        <p class="kicker-main" id="co-main">&nbsp;</p>
+        <p class="kicker-sub" id="co-barsub">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+  <p>These are weights in a prediction equation and are not tests of unique effects. Intake measures of strain were correlated with each other (<em>r</em> = .51 to .67). In checks on the training group, removing any one predictor changed log loss by at most 0.012 (job satisfaction, for intention to stay) or 0.004 (age, for stress).</p>
+</section>
+
+<section aria-labelledby="s5">
+  <p class="section-label" id="s5">5 &middot; Using the equation in a program</p>
+  <p class="section-intro">The paper prints the full equation with the constants needed to score a new staff member in ordinary spreadsheet software (Tables S12 and S12b of the supplement).</p>
+  <h2>A program would need to check the equation on its own staff before acting on its predictions.</h2>
+  <p class="section-intro">The paper names local steps that any prediction model requires before use. The intercept is reset to the program&rsquo;s own rate and calibration is checked on local staff. A decision rule is then set.</p>
+  <p class="fineprint">How to read this. A decision rule needs the cost of a missed case relative to a false alarm, and the support the program can offer. No threshold was set in this study because no costs were declared. The source trial, by Wang and colleagues (2025), reported less frequent stress among staff assigned to the exercise than in the reflection control (<em>d</em> = &minus;0.13, 95% CI [&minus;0.21, &minus;0.05]). That is an average difference between groups, a separate question from predicting one staff member&rsquo;s later stress.</p>
+</section>
+
+<section aria-labelledby="s6">
+  <p class="section-label" id="s6">6 &middot; What the study found, in order</p>
+  <ul class="todo">
+    <li><strong>Choosing the equation.</strong> In training, every class other than the overall rate tied the short logistic equation under the pre-declared tie rule (section 1 gives the nine classes compared and the 0.009 boosting-machine exception). On the development group, neither the elastic net nor the probability average cleared the declared margin, so the short equation was kept.</li>
+    <li><strong>High stress (Hypothesis 1, supported).</strong> Held-out log loss 0.532 against 0.596 (difference &minus;0.064, 95% CI [&minus;0.099, &minus;0.029]); Brier score .177 against .203 (difference &minus;.026, 95% CI [&minus;.041, &minus;.010]); 462 staff.</li>
+    <li><strong>Low intention to stay (Hypothesis 2, supported under the declared rule).</strong> Log loss 0.386 against 0.417 (difference &minus;0.030, 95% CI [&minus;0.060, &minus;0.002]). The Brier difference, &minus;.007 (95% CI [&minus;.015, .002]), included zero; 430 staff.</li>
+    <li><strong>Exercise record (Hypothesis 3, not supported).</strong> In the elastic-net test, adding the assigned exercise and five post-session scores to the baseline elastic net changed log loss by &minus;0.002 (95% CI [&minus;0.006, 0.001]). The baseline elastic net&rsquo;s improvement over the overall rate was 0.062 (95% CI [0.030, 0.094]); the difference between that improvement and the further improvement from the session measures was 0.060 (95% CI [0.027, 0.092]).</li>
+    <li><strong>Three-month survey (Hypothesis 4, not supported).</strong> Among 384 held-out staff with three-month answers, adding seven items changed log loss by &minus;0.001 (95% CI [&minus;0.023, 0.022]). The calibration slope fell to 0.75 from 0.89.</li>
+    <li><strong>Checks specified after the main test.</strong> On the 303 held-out staff who passed the source trial&rsquo;s exclusion rule, the stress log-loss difference vs. the base rate was &minus;0.079 (95% CI [&minus;0.118, &minus;0.038]; 0.492 vs. 0.571). With burnout as the outcome (24.2% of 462), the log-loss difference vs. the base rate was &minus;0.055 (95% CI [&minus;0.091, &minus;0.015]) and AUROC was .73.</li>
+  </ul>
+</section>
+
+<section id="specialists" aria-labelledby="s-spec">
+  <p class="section-label" id="s-spec">For specialists</p>
+  <p class="section-intro">The study design and the main reported estimates in one place. Sources are the preprint&rsquo;s Method and Results sections and its tables and figures, including supplement Table S12.</p>
+  <table class="spec">
+    <tbody>
+      <tr><th scope="row">Source data</th><td>Public, de-identified data of Wang et al. (2025), OSF osf.io/9awj3: a two-condition randomized field experiment (reappraisal <em>n</em> = 2,002; active reflection control <em>n</em> = 2,052). Intake 6 September to 23 December 2022; midpoint 17 January to 12 February 2023; six-month session 6 April to 15 May 2023. Median follow-up 184 days (<em>M</em> = 180.76, <em>SD</em> = 28.11, range 106 to 248). Not preregistered; plan recorded in a version-controlled repository before any held-out score. All 4,054 kept; the trial&rsquo;s exclusion rule (38.63% excluded, pooled) used only as a sensitivity check.</td></tr>
+      <tr><th scope="row">Partitions</th><td>Seeded person-level 60/20/20 split stratified by condition &times; baseline stress: <em>n</em> = 2,429, 811, 814. Labeled for stress 1,411 / 474 / 462; intention 1,315 / 438 / 430; midpoint-complete stress 1,143 / 371 / 384. Elevated stress 31.9% / 26.8% / 27.9%. Development partition analyzed twice; test partition four times, the first confirmatory.</td></tr>
+      <tr><th scope="row">Outcomes</th><td>Elevated stress (the paper&rsquo;s name for high stress on this page): 3 or 4 on the 4-point &ldquo;Feeling stressed&rdquo; item (past two weeks). Low intention to remain: &le; 50 on the 0 to 100 item for continuing in the current organization in the next 12 months. Burnout as an alternate label.</td></tr>
+      <tr><th scope="row">Model</th><td>Unpenalized logistic regression, 11 baseline predictors (12 coefficient columns, gender as two indicators); median/mode imputation within folds. Candidates: intercept-only, short logistic, elastic net, equal-weight probability average; one-SE retention rule. 450 and 150 training events. 2,000 bootstrap resamples; no multiplicity correction; clustering within centers not modeled.</td></tr>
+      <tr><th scope="row">Hypothesis 1</th><td>Supported. Log loss 0.532 [0.494, 0.574] vs 0.596 [0.566, 0.627]; &Delta; = &minus;0.064 (SE = .018) [&minus;0.099, &minus;0.029]. Brier .177 [.161, .195] vs .203 [.189, .218]; &Delta; = &minus;.026 [&minus;.041, &minus;.010]. AUROC .72 [.67, .77]; AUPRC .52 [.43, .61] vs event rate .28. Calibration slope 0.92 [0.70, 1.19]; intercept &minus;0.27 [&minus;0.49, &minus;0.05]. Upper four deciles observed .28, .37, .43, .63 vs predicted .35, .44, .55, .72 (46 to 47 per decile).</td></tr>
+      <tr><th scope="row">Hypothesis 2</th><td>Supported under the declared criterion. Log loss 0.386 [0.323, 0.455] vs 0.417 [0.350, 0.488]; &Delta; = &minus;0.030 [&minus;0.060, &minus;0.002]. Brier .118 vs .124; &Delta; = &minus;.007 [&minus;.015, .002]. AUROC .70 [.63, .77]; AUPRC .26 [.19, .37] vs .14. Slope 0.79 [0.48, 1.12]; intercept 0.17 [&minus;0.14, 0.45].</td></tr>
+      <tr><th scope="row">Hypothesis 3</th><td>Not supported. Session-augmented elastic net 0.532 vs baseline elastic net 0.534; &Delta; = &minus;0.002 [&minus;0.006, 0.001]; Brier &Delta; = &minus;.001 [&minus;.002, .001]. Ordered expectation: 0.062 [0.030, 0.094] vs 0.002 [&minus;0.002, 0.006]; difference 0.060 [0.027, 0.092]. The Hypothesis 3 comparison was not designed as an equivalence test.</td></tr>
+      <tr><th scope="row">Hypothesis 4</th><td>Not supported. Midpoint-augmented 0.536 [0.485, 0.590] vs refit comparator 0.536 [0.490, 0.583]; &Delta; = &minus;0.001 [&minus;0.023, 0.022] (SE = 0.012); Brier &Delta; = &minus;.001 [&minus;.010, .008]. AUROC .72 vs .71. Slope 0.75 [0.53, 0.99] vs 0.89 [0.63, 1.18]. <em>n</em> = 384.</td></tr>
+      <tr><th scope="row">Coefficients</th><td>Table S12, log-odds per training SD. Stress: baseline stress 0.29 (OR 1.33), age &minus;0.25 (OR 0.78), burnout 0.21, hope &minus;0.21. Intention: job satisfaction &minus;0.63 (OR 0.53), age &minus;0.28 (OR 0.76), education 0.24. Gender indicators on the raw scale, excluded from the ranking. Not tests of unique effects.</td></tr>
+      <tr><th scope="row">Limits</th><td>Single dichotomized self-report items; intention to stay was self-reported, with no turnover records. Nonresponse 42% (stress) and 46% (intention); response predicted weakly by baseline (AUROC about .65). One U.S. workforce in one program year; internal validation only. Common-method variance. No subgroup estimates. Calibration at high predicted risk unexamined; slope intervals imprecise.</td></tr>
+      <tr><th scope="row">Materials</th><td>Python 3.14.2 with scikit-learn 1.8.0 and statsmodels 0.14.6; data handling in pandas 3.0.0. The paper states that code and the analysis plan are available from the author; respondent files are not redistributed. No respondent-level data are hosted on this page.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<details class="model-notes">
+  <summary>What this site does and does not show</summary>
+  <ul>
+    <li>No respondent-level data are hosted here. Every estimate and interval on this page, with its sample size, is a published aggregate from the preprint. Nothing is estimated in the browser.</li>
+    <li>There is no &ldquo;of every 100 staff&rdquo; picture or ranking odds. Conversions of that kind are not reported in the paper and would carry no interval ends, so the page gives the published numbers.</li>
+    <li>No program is evaluated. Whether acting on the equation&rsquo;s flags would reduce stress or keep staff has not been tested.</li>
+  </ul>
+</details>
 
 <section aria-labelledby="tools-used">
   <p class="section-label" id="tools-used">Tools used</p>
-  <p>Python (pandas, scikit-learn including elastic-net, statsmodels); HTML and CSS.</p>
+  <p>Analyses: Python 3.14.2 with scikit-learn 1.8.0, as reported in the preprint. Other package versions are in the specialists table.</p>
 </section>
 
 <footer>
-  <p>Monnot, M. J. (2026). <em>Stress and turnover in helping professions: A randomized controlled
-  longitudinal study of Head Start employees</em>. SSRN preprint.
-  <a href="https://doi.org/10.2139/ssrn.7637538">https://doi.org/10.2139/ssrn.7637538</a>
-  &middot; <a href="https://mjmonnot.github.io/assets/pdfs/Monnot_2026_Stress_Turnover_HeadStart_SSRN_7637538.pdf">PDF</a></p>
-  <p><a href="https://mjmonnot.github.io/">mjmonnot.github.io</a> &middot;
-  Contact: matt@vocentive.com</p>
+  <p>Monnot, M. J. (2026). <em>Stress and turnover in helping professions: A randomized controlled longitudinal study of Head Start employees</em> [Preprint]. SSRN. <a href="https://doi.org/10.2139/ssrn.7637538">https://doi.org/10.2139/ssrn.7637538</a> &middot; <a href="https://mjmonnot.github.io/assets/pdfs/Monnot_2026_Stress_Turnover_HeadStart_SSRN_7637538.pdf">PDF</a></p>
+  <p><a href="https://mjmonnot.github.io/">mjmonnot.github.io</a> &middot; Contact: matt@vocentive.com</p>
 </footer>
 
 </main>
+<script src="assets/companion.js"></script>
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; }
+  function clear(svg) { Array.prototype.slice.call(svg.childNodes).forEach(function (n) { if (n.nodeName !== "title" && n.nodeName !== "desc") svg.removeChild(n); }); }
+  function fmt(v, d) { var a = Math.abs(v).toFixed(d == null ? 2 : d); if (a.charAt(0) === "0" && d !== 0 && Math.abs(v) < 1) a = a.slice(1); return (v < 0 ? "\u2212" : (v > 0 && d === -1 ? "+" : "")) + a; }
+  function sgn(v) { return (v < 0 ? "\u2212" : "+") + Math.abs(v).toFixed(2); }
+  function seg(id, render) {
+    var bs = document.querySelectorAll("#" + id + " button");
+    Array.prototype.forEach.call(bs, function (b) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(bs, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        render(b.getAttribute("data-k"));
+      });
+    });
+  }
+  function fill(prefix, o) {
+    var v = document.getElementById(prefix + "-value");
+    v.textContent = o.value; v.className = "stat-value " + (o.muted ? "ink" : "red");
+    document.getElementById(prefix + "-label").innerHTML = o.label;
+    document.getElementById(prefix + "-sub").innerHTML = o.sub;
+    document.getElementById(prefix + "-reading").innerHTML = o.reading;
+    document.getElementById(prefix + "-bar").className = "kicker-bar" + (o.muted ? " muted" : "");
+    document.getElementById(prefix + "-main").innerHTML = o.main;
+    document.getElementById(prefix + "-barsub").innerHTML = o.barsub;
+  }
+  var RED = "#c0392b", GREY = "#9aa3ad", BLUE = "#4a6a8a";
+  function axis(svg, x, ticks, y1, y2, ty, d) {
+    ticks.forEach(function (t) {
+      svg.appendChild(el("line", { x1: x(t), x2: x(t), y1: y1, y2: y2, "class": t === 0 ? "zero" : "grid" }));
+      svg.appendChild(el("text", { x: x(t), y: ty, "text-anchor": "middle" }, t === 0 ? "0" : fmt(t, d)));
+    });
+  }
+  function dotRows(svg, rows, x, top, step, L) {
+    rows.forEach(function (r, i) {
+      var y = top + i * step, c = r.c;
+      svg.appendChild(el("text", { x: 8, y: y + 5, "class": "lbl" }, r.n));
+      if (r.v == null) { svg.appendChild(el("text", { x: L + 4, y: y + 5, fill: "#5b6570" }, "not reported")); return; }
+      if (r.ci) svg.appendChild(el("line", { x1: x(r.ci[0]), x2: x(r.ci[1]), y1: y, y2: y, stroke: c, "stroke-width": r.hl ? 4 : 2 }));
+      svg.appendChild(el("circle", { cx: x(r.v), cy: y, r: r.hl ? 8 : 6, fill: r.sig ? c : "#fff", stroke: c, "stroke-width": 2 }));
+      var tx = r.ci ? x(r.ci[1]) + 8 : x(r.v) + 12;
+      svg.appendChild(el("text", { x: tx, y: y + 5 }, r.t));
+    });
+  }
+
+  function axis0(svg, x, ticks, y1, y2, ty, d) {
+    ticks.forEach(function (t) {
+      svg.appendChild(el("line", { x1: x(t), x2: x(t), y1: y1, y2: y2, "class": t === 0 ? "zero" : "grid" }));
+      svg.appendChild(el("text", { x: x(t), y: ty, "text-anchor": "middle" }, t === 0 ? "0" : (t < 0 ? "\u2212" : "") + Math.abs(t).toFixed(d)));
+    });
+  }
+  function dash(svg, x, v, y1, y2) { svg.appendChild(el("line", { x1: x(v), x2: x(v), y1: y1, y2: y2, stroke: "#5b6570", "stroke-dasharray": "4 4", "stroke-width": 1.5 })); }
+
+  /* 1 . Table 3, pages 30 to 31: held-out log loss, intake equation against the overall rate. */
+  var LL = {
+    stress: { rows: [
+        { n: "Intake equation", v: 0.532, ci: [0.494, 0.574], t: "0.532", sig: 1, c: RED },
+        { n: "Overall rate only", v: 0.596, ci: [0.566, 0.627], t: "0.596", sig: 1, c: GREY }],
+      value: "\u22120.064", label: "Log-loss difference for high stress: intake equation minus overall rate",
+      sub: "Lower is better; 95% CI [\u22120.099, \u22120.029]; 462 held-out staff, 129 with high stress (Table 3)",
+      reading: "For the 462 held-out staff who answered the six-month stress item, the intake equation scored a log loss of 0.532 against 0.596 for giving everyone the training group&rsquo;s rate of 31.9%. Its Brier score was .177 against .203 (difference \u2212.026, 95% CI [\u2212.041, \u2212.010]). Its ranking accuracy (AUROC) was .72 (95% CI [.67, .77]).",
+      main: "Supported (Hypothesis 1).", barsub: "Area under the precision-recall curve .52 (95% CI [.43, .61]), against a held-out rate of high stress of .28.", muted: false },
+    stay: { rows: [
+        { n: "Intake equation", v: 0.386, ci: [0.323, 0.455], t: "0.386", sig: 1, c: RED },
+        { n: "Overall rate only", v: 0.417, ci: [0.350, 0.488], t: "0.417", sig: 1, c: GREY }],
+      value: "\u22120.030", label: "Log-loss difference for low intention to stay: intake equation minus overall rate",
+      sub: "Lower is better; 95% CI [\u22120.060, \u22120.002]; 430 held-out staff, 62 with low intention (Table 3)",
+      reading: "For the 430 held-out staff who answered the intention item, the intake equation scored a log loss of 0.386 against 0.417. The Brier difference was \u2212.007, and its 95% interval [\u2212.015, .002] included zero, so the evidence for this outcome is weaker than for stress. Ranking accuracy (AUROC) was .70 (95% CI [.63, .77]).",
+      main: "Supported under the declared rule, with weaker evidence (Hypothesis 2).", barsub: "The declared rule required the log-loss interval to exclude zero. Area under the precision-recall curve .26, against a held-out rate of .14.", muted: false }
+  };
+  var llSvg = document.getElementById("ll-chart");
+  function drawLl(k) {
+    var d = LL[k]; clear(llSvg);
+    var L = 170, R = 70, W = 560, lo = 0.3, hi = 0.65;
+    var x = function (v) { return L + (W - L - R) * (v - lo) / (hi - lo); };
+    axis0(llSvg, x, [0.3, 0.4, 0.5, 0.6], 12, 140, 158, 1);
+    dotRows(llSvg, d.rows, x, 45, 60, L);
+    llSvg.appendChild(el("text", { x: (L + W - R) / 2, y: 182, "text-anchor": "middle", "class": "lbl" }, "Held-out log loss (lower is better)"));
+    fill("ll", d);
+  }
+  seg("ll-seg", drawLl);
+  drawLl("stress");
+
+  /* 2 . Pages 30 to 31, Figure 3: calibration intercept and slope. */
+  var CAL = {
+    int: { rows: [
+        { n: "High stress", v: -0.27, ci: [-0.49, -0.05], t: "\u22120.27", sig: 1, c: RED },
+        { n: "Low intention", v: 0.17, ci: [-0.14, 0.45], t: "0.17", sig: 1, c: GREY }],
+      lo: -1, hi: 1, ticks: [-1, -0.5, 0, 0.5, 1], ideal: 0, axl: "Calibration intercept (ideal 0)",
+      value: "\u22120.27", label: "Calibration intercept, high stress (ideal 0)",
+      sub: "95% CI [\u22120.49, \u22120.05]; low intention to stay 0.17 [\u22120.14, 0.45] (pages 30 to 31)",
+      reading: "Predicted risks of high stress ran too high on average, because the rate of high stress in the held-out group (27.9% of 462) was below the training rate the equation was fit to (31.9% of 1,411). In the top four tenths of predicted risk, the observed shares were .28, .37, .43 and .63, against mean predictions of .35, .44, .55 and .72.",
+      main: "A program would need to reset the starting rate to its own staff.", barsub: "Every decile&rsquo;s mean prediction lay inside the interval of its observed share (Table S16b), with 46 or 47 staff per decile.", muted: false },
+    slope: { rows: [
+        { n: "High stress", v: 0.92, ci: [0.70, 1.19], t: "0.92", sig: 1, c: RED },
+        { n: "Low intention", v: 0.79, ci: [0.48, 1.12], t: "0.79", sig: 1, c: GREY }],
+      lo: 0.4, hi: 1.4, ticks: [0.4, 0.6, 0.8, 1, 1.2, 1.4], ideal: 1, axl: "Calibration slope (ideal 1)",
+      value: "0.92", label: "Calibration slope, high stress (ideal 1)",
+      sub: "95% CI [0.70, 1.19]; low intention to stay 0.79 [0.48, 1.12] (pages 30 to 31)",
+      reading: "A slope near 1 means the spread of predicted risks matched the spread of outcomes. For high stress it was 0.92, and for low intention to stay it was 0.79, with a wide interval. The paper treats both held-out slopes as imprecise: an interval of the recommended width would have needed roughly 3,500 and 6,500 held-out staff.",
+      main: "Slope intervals are wide for both outcomes.", barsub: "A slope below 1 indicates predictions that are too extreme (Figure 3 note). Calibration at high predicted risk was not examined.", muted: true }
+  };
+  var calSvg = document.getElementById("cal-chart");
+  function drawCal(k) {
+    var d = CAL[k]; clear(calSvg);
+    var L = 150, R = 70, W = 560;
+    var x = function (v) { return L + (W - L - R) * (v - d.lo) / (d.hi - d.lo); };
+    d.ticks.forEach(function (t) { calSvg.appendChild(el("line", { x1: x(t), x2: x(t), y1: 12, y2: 125, "class": "grid" })); calSvg.appendChild(el("text", { x: x(t), y: 143, "text-anchor": "middle" }, t === 0 ? "0" : (t < 0 ? "\u2212" : "") + Math.abs(t).toFixed(1))); });
+    dash(calSvg, x, d.ideal, 12, 125);
+    dotRows(calSvg, d.rows, x, 40, 55, L);
+    calSvg.appendChild(el("text", { x: (L + W - R) / 2, y: 168, "text-anchor": "middle", "class": "lbl" }, d.axl));
+    fill("cal", d);
+  }
+  seg("cal-seg", drawCal);
+  drawCal("int");
+
+  /* 3 . Pages 30 to 32: paired log-loss differences, focal minus comparator. */
+  var ADDR = [
+    { n: "Baseline elastic net", v: -0.062, ci: [-0.094, -0.030], t: "\u22120.062", sig: 1 },
+    { n: "Intake logistic (H1)", v: -0.064, ci: [-0.099, -0.029], t: "\u22120.064", sig: 1 },
+    { n: "Exercise record (H3)", v: -0.002, ci: [-0.006, 0.001], t: "\u22120.002", sig: 0 },
+    { n: "3-month survey (H4)", v: -0.001, ci: [-0.023, 0.022], t: "\u22120.001", sig: 0 }];
+  var ADD = {
+    h3: { hl: 2, value: "\u22120.002", label: "Log-loss change from adding the exercise record, high stress",
+      sub: "95% CI [\u22120.006, 0.001]; 462 held-out staff (page 31)",
+      reading: "Adding the assigned exercise and the five scores given right after the session to the baseline elastic net changed log loss by \u22120.002. The interval includes zero, so Hypothesis 3 was not supported. The paper notes that any remaining gain is about 0.006 log loss or smaller, and that the test does not show whether adding the session measures to the retained unpenalized logistic model would have behaved differently.",
+      main: "Not supported (Hypothesis 3).", barsub: "Not designed as an equivalence test, so the paper does not conclude that the record holds no information (page 34).", muted: true },
+    h4: { hl: 3, value: "\u22120.001", label: "Log-loss change from adding the three-month survey, high stress",
+      sub: "95% CI [\u22120.023, 0.022]; 384 held-out staff with three-month answers (page 32)",
+      reading: "Among the 384 held-out staff who also answered the survey about three months in, adding its seven items changed log loss by \u22120.001. The interval is wide: a gain as large as the intake survey&rsquo;s would have been detected, and a smaller one might not have been. The calibration slope fell to 0.75 from 0.89, so predictions with the added items were more extreme than the outcomes warranted.",
+      main: "Not supported (Hypothesis 4).", barsub: "The paper names overfitting in the smaller training subsample as one explanation and says the design does not separate it from others (page 37).", muted: true },
+    h1: { hl: 0, value: "0.062", label: "For scale: log-loss improvement of the baseline elastic net over the overall rate, high stress",
+      sub: "95% CI [0.030, 0.094]; 462 held-out staff (page 32). The further session-measure improvement was 0.002 [\u22120.002, 0.006]; the difference between the two improvements was 0.060 [0.027, 0.092].",
+      reading: "In the elastic-net tests, the baseline elastic net improved log loss over the overall rate by 0.062 (95% CI [0.030, 0.094]). The further improvement from adding the exercise record was 0.002 (95% CI [\u22120.002, 0.006]). The difference between those two improvements was 0.060 (95% CI [0.027, 0.092]). These tests do not show whether adding the session measures to the retained unpenalized logistic model would have behaved differently.",
+      main: "Reference: the baseline elastic net&rsquo;s gain, used in the Hypothesis 3 ordered comparison.", barsub: "Filled dots have 95% intervals that exclude zero; open dots do not. The intake logistic model&rsquo;s gain (\u22120.064) is shown separately and is not the source of the 0.060 difference.", muted: false }
+  };
+  var addSvg = document.getElementById("add-chart");
+  function drawAdd(k) {
+    var d = ADD[k]; clear(addSvg);
+    var L = 190, R = 70, W = 560, lo = -0.12, hi = 0.04;
+    var x = function (v) { return L + (W - L - R) * (v - lo) / (hi - lo); };
+    axis0(addSvg, x, [-0.1, -0.05, 0], 12, 190, 208, 2);
+    var rows = ADDR.map(function (r, i) { return { n: r.n, v: r.v, ci: r.ci, t: r.t, sig: r.sig, hl: i === d.hl, c: i === d.hl ? RED : (r.sig ? BLUE : GREY) }; });
+    dotRows(addSvg, rows, x, 32, 44, L);
+    addSvg.appendChild(el("text", { x: (L + W - R) / 2, y: 226, "text-anchor": "middle", "class": "lbl" }, "Paired log-loss difference (negative favors the fuller model)"));
+    fill("add", d);
+  }
+  seg("add-seg", drawAdd);
+  drawAdd("h3");
+
+  /* 4 . Supplement Table S12: standardized coefficients, ten numeric predictors. */
+  var CON = ["Intake stress", "Burnout", "Anxiety", "Depressive symptoms", "Job satisfaction", "Reappraisal beliefs", "Reappraisal intentions", "Hope", "Age", "Education"];
+  var CO = {
+    stress: { b: [0.29, 0.21, 0.17, 0.10, -0.04, -0.01, -0.03, -0.21, -0.25, -0.03], top: [0, 8],
+      value: "0.29", label: "Intake stress, in the equation for high stress",
+      sub: "Log-odds per SD higher intake stress (0.92 points on the 1 to 4 scale); odds ratio 1.33 (Table S12)",
+      reading: "In the equation for high stress, the largest weights were intake stress (0.29, odds ratio 1.33 per SD higher) and age (\u22120.25, odds ratio 0.78 per SD older, where 1 SD is 11.76 years). Burnout (0.21) and hope (\u22120.21) came next. Each odds ratio is for high stress, comparing staff 1 SD apart on that answer, with the other answers held fixed.",
+      main: "These weights describe a prediction equation and do not test cause.", barsub: "The two gender indicators are on the raw scale and are left out of this ranking (page 33).", muted: false },
+    stay: { b: [-0.02, 0.13, -0.16, 0.06, -0.63, -0.12, -0.07, -0.03, -0.28, 0.24], top: [4, 8],
+      value: "\u22120.63", label: "Job satisfaction, in the equation for low intention to stay",
+      sub: "Log-odds per SD higher job satisfaction (1.46 points on the 1 to 7 scale); odds ratio 0.53 (Table S12)",
+      reading: "In the equation for low intention to stay, job satisfaction carried the largest weight: for each 1 SD higher job satisfaction, the odds of low intention to stay were 0.53 times as high, with the other answers held fixed. Age came next (\u22120.28): for each 1 SD older age, where 1 SD is 11.67 years, the odds were 0.76 times as high.",
+      main: "These weights describe a prediction equation and do not test cause.", barsub: "In training-group checks, removing job satisfaction changed log loss by 0.012, the largest change for any one predictor (page 33).", muted: false }
+  };
+  var coSvg = document.getElementById("co-chart");
+  function drawCo(k) {
+    var d = CO[k]; clear(coSvg);
+    var L = 190, R = 60, W = 560, lo = -0.7, hi = 0.4;
+    var x = function (v) { return L + (W - L - R) * (v - lo) / (hi - lo); };
+    axis0(coSvg, x, [-0.6, -0.4, -0.2, 0, 0.2, 0.4], 12, 400, 418, 1);
+    var rows = d.b.map(function (v, i) { var t = d.top.indexOf(i) >= 0; return { n: CON[i], v: v, t: (v < 0 ? "\u2212" : "") + Math.abs(v).toFixed(2), sig: 0, hl: t, c: t ? RED : BLUE }; });
+    dotRows(coSvg, rows, x, 26, 38, L);
+    coSvg.appendChild(el("text", { x: (L + W - R) / 2, y: 436, "text-anchor": "middle", "class": "lbl" }, "Log-odds per SD of the intake answer"));
+    fill("co", d);
+  }
+  seg("co-seg", drawCo);
+  drawCo("stress");
+
+  /* Writers' block: copy buttons. */
+  Companion.copy(document.getElementById("copy-oneline"), function () { return document.getElementById("oneline").textContent; });
+  Companion.copy(document.getElementById("copy-cite"), function () { return document.getElementById("cite-text").textContent; });
+})();
+</script>
 </body>
 </html>
